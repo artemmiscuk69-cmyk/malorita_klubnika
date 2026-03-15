@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Агрозона PRO | Элитная рассада клубники и садовые решения</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* === ГЛОБАЛЬНЫЕ СТИЛИ === */
+        :root {
+            --primary: #27ae60;
+            --primary-light: #2ecc71;
+            --accent: #e74c3c;
+            --dark: #2c3e50;
+            --light: #f4f7f6;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; color: var(--dark); background: var(--white); line-height: 1.7; overflow-x: hidden; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 25px; }
+        img { max-width: 100%; height: auto; }
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block; padding: 18px 35px; border-radius: 50px;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+            cursor: pointer; transition: var(--transition); border: none; font-size: 14px;
+        }
+        .btn-green { background: var(--primary); color: white; box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3); }
+        .btn-green:hover { background: var(--primary-light); transform: translateY(-3px); box-shadow: 0 12px 25px rgba(39, 174, 96, 0.4); }
+        .btn-outline { border: 2px solid var(--white); color: var(--white); background: transparent; }
+        .btn-outline:hover { background: var(--white); color: var(--dark); }
+
+        /* === ШАПКА === */
+        header { 
+            position: fixed; top: 0; width: 100%; z-index: 1000; 
+            background: rgba(255,255,255,0.98); box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        .nav-wrap { display: flex; justify-content: space-between; align-items: center; height: 90px; }
+        .logo { font-size: 30px; font-weight: 900; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+        .nav-list { display: flex; gap: 35px; }
+        .nav-list a { font-weight: 700; font-size: 15px; color: var(--dark); }
+        .nav-list a:hover { color: var(--primary); }
+        .contact-info { text-align: right; }
+        .contact-info a { font-weight: 800; font-size: 18px; color: var(--primary); }
+        .contact-info p { font-size: 11px; text-transform: uppercase; color: #999; font-weight: 600; }
+
+        /* === ГЛАВНЫЙ ЭКРАН === */
+        .hero { 
+            height: 100vh; min-height: 700px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1543528176-61b2395143a4?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex; align-items: center; text-align: center; color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90vh, 0 100%);
+        }
+        .hero-content { max-width: 900px; margin: 0 auto; }
+        .hero h1 { font-size: 72px; font-weight: 900; line-height: 1.1; margin-bottom: 25px; }
+        .hero p { font-size: 24px; margin-bottom: 40px; opacity: 0.9; font-weight: 500; }
+        .hero-btns { display: flex; justify-content: center; gap: 20px; }
+
+        /* === ПРЕИМУЩЕСТВА === */
+        .features { padding: 120px 0; background: var(--light); }
+        .section-title { text-align: center; margin-bottom: 70px; }
+        .section-title h2 { font-size: 45px; font-weight: 900; text-transform: uppercase; }
+        .section-title div { width: 70px; height: 5px; background: var(--primary); margin: 15px auto; border-radius: 10px; }
+
+        .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .feat-card { 
+            background: white; padding: 50px 40px; border-radius: 20px; 
+            text-align: center; box-shadow: var(--shadow); transition: var(--transition);
+        }
+        .feat-card:hover { transform: translateY(-10px); }
+        .feat-card i { font-size: 55px; color: var(--primary); margin-bottom: 25px; }
+        .feat-card h3 { font-size: 24px; margin-bottom: 15px; }
+
+        /* === КАТАЛОГ (МНОГО КОДА ТУТ) === */
+        .catalog { padding: 120px 0; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 35px; }
+        
+        .product-card { 
+            border-radius: 25px; overflow: hidden; background: white; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06); border: 1px solid #f0f0f0;
+            transition: var(--transition); display: flex; flex-direction: column;
+        }
+        .product-card:hover { transform: scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        
+        .product-img { position: relative; height: 280px; overflow: hidden; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; }
+        .tag { 
+            position: absolute; top: 20px; left: 20px; padding: 6px 15px; 
+            background: var(--primary); color: white; border-radius: 30px;
+            font-size: 12px; font-weight: 800; text-transform: uppercase;
+        }
+        .tag-red { background: var(--accent); }
+
+        .product-info { padding: 30px; flex-grow: 1; }
+        .product-info h3 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+        .char-list { margin: 15px 0; border-top: 1px dashed #eee; padding-top: 15px; }
+        .char-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+        .char-label { font-weight: 700; color: #777; }
+        .char-val { font-weight: 600; color: var(--dark); }
+        
+        .price-box { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-top: 20px; padding-top: 20px; border-top: 1px solid #f0f0f0; 
+        }
+        .price-val { font-size: 28px; font-weight: 900; color: var(--primary); }
+        .price-val span { font-size: 14px; color: #999; }
+
+        /* === ЭТАПЫ РАБОТЫ === */
+        .steps { padding: 100px 0; background: var(--dark); color: white; }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; text-align: center; }
+        .step-item { position: relative; }
+        .step-num { 
+            font-size: 100px; font-weight: 900; color: rgba(255,255,255,0.05); 
+            position: absolute; top: -40px; left: 50%; transform: translateX(-50%); z-index: 1;
+        }
+        .step-content { position: relative; z-index: 2; }
+        .step-content i { font-size: 40px; color: var(--primary); margin-bottom: 20px; }
+
+        /* === ОТЗЫВЫ === */
+        .reviews { padding: 120px 0; background: var(--light); }
+        .rev-card { background: white; padding: 50px; border-radius: 30px; box-shadow: var(--shadow); position: relative; }
+        .rev-card i { position: absolute; top: 30px; right: 40px; font-size: 60px; color: var(--primary); opacity: 0.1; }
+
+        /* === ПОДВАЛ (Твой стиль) === */
+        footer { background: #1a1a1a; color: #bdc3c7; padding: 100px 0 40px; }
+        .f-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; }
+        .f-col h4 { color: white; font-size: 22px; margin-bottom: 30px; position: relative; padding-bottom: 10px; }
+        .f-col h4::after { content: ''; position: absolute; left: 0; bottom: 0; width: 50px; height: 3px; background: var(--primary); }
+        .f-col p { margin-bottom: 20px; }
+        .f-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 15px; }
+        .f-list i { color: var(--primary); font-size: 20px; }
+        .f-list a:hover { color: var(--primary); }
+        .f-bottom { border-top: 1px solid rgba(255,255,255,0.05); margin-top: 60px; padding-top: 30px; text-align: center; font-size: 14px; }
+
+        /* Адаптив */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 50px; }
+            .nav-list { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrap">
+            <a href="#" class="logo">AGRO<span>ZONA</span></a>
+            <ul class="nav-list">
+                <li><a href="#hero">Главная</a></li>
+                <li><a href="#catalog">Каталог сортов</a></li>
+                <li><a href="#about">Почему мы</a></li>
+                <li><a href="#steps">Как заказать</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+            </ul>
+            <div class="contact-info">
+                <a href="tel:+375291234567">+375 (29) 123-45-67</a>
+                <p>Беларусь, Брестская обл.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="container hero-content" data-aos="fade-up">
+            <h1>Рассада клубники <br>высшей категории</h1>
+            <p>Прямые поставки элитных сортов из лучших питомников Европы и собственного хозяйства. Гарантируем 100% сортность и приживаемость.</p>
+            <div class="hero-btns">
+                <a href="#catalog" class="btn btn-green">Выбрать сорта</a>
+                <a href="#contacts" class="btn btn-outline">Консультация</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Превосходство в <span>деталях</span></h2>
+                <div></div>
+            </div>
+            <div class="feat-grid">
+                <div class="feat-card" data-aos="fade-up">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Чистота сорта</h3>
+                    <p>Мы строго следим за сортностью. Каждая партия проходит проверку перед упаковкой.</p>
+                </div>
+                <div class="feat-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-vial"></i>
+                    <h3>Здоровье саженца</h3>
+                    <p>Никаких вирусных заболеваний. Только мощная корневая система и здоровый лист.</p>
+                </div>
+                <div class="feat-card" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fas fa-truck-ramp-box"></i>
+                    <h3>Умная упаковка</h3>
+                    <p>Наша технология упаковки позволяет саженцам «дышать» и не пересыхать до 10 дней в пути.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-aos="fade-up">Каталог <span>Сортов 2026</span></h2>
+                <div></div>
+            </div>
+
+            <div class="catalog-grid">
+                
+                <div class="product-card" data-aos="fade-up">
+                    <div class="product-img">
+                        <span class="tag">Хит сезона</span>
+                        <img src="https://images.unsplash.com/photo-1543528176-61b2395143a4?w=600" alt="Сибилла">
+                    </div>
+                    <div class="product-info">
+                        <h3>Сибилла (Sibilla)</h3>
+                        <p>Итальянский сорт для ценителей красоты и вкуса. Очень сладкая!</p>
+                        <div class="char-list">
+                            <div class="char-item"><span class="char-label">Срок:</span><span class="char-val">Средне-ранний</span></div>
+                            <div class="char-item"><span class="char-label">Вкус:</span><span class="char-val">Медовый</span></div>
+                            <div class="char-item"><span class="char-label">Вес ягоды:</span><span class="char-val">40-50г</span></div>
+                        </div>
+                        <div class="price-box">
+                            <div class="price-val">2.30 <span>BYN/шт</span></div>
+                            <button class="btn btn-green" style="padding: 10px 20px;">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-img">
+                        <span class="tag">Любимец садоводов</span>
+                        <img src="https://images.unsplash.com/photo-1518568740560-3331ec9e0e37?w=600" alt="Сенсация">
+                    </div>
+                    <div class="product-info">
+                        <h3>Сенсация (Sensation)</h3>
+                        <p>Сорт, который прощает ошибки. Идеален для новичков.</p>
+                        <div class="char-list">
+                            <div class="char-item"><span class="char-label">Срок:</span><span class="char-val">Средний</span></div>
+                            <div class="char-item"><span class="char-label">Вкус:</span><span class="char-val">Яркий аромат</span></div>
+                            <div class="char-item"><span class="char-label">Устойчивость:</span><span class="char-val">Высокая</span></div>
+                        </div>
+                        <div class="price-box">
+                            <div class="price-val">2.50 <span>BYN/шт</span></div>
+                            <button class="btn btn-green" style="padding: 10px 20px;">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-img">
+                        <span class="tag tag-red">Премиум выбор</span>
+                        <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600" alt="Моллинг Столетия">
+                    </div>
+                    <div class="product-info">
+                        <h3>Моллинг Столетия</h3>
+                        <p>Эталон качества из Британии. Самая красивая ягода в мире.</p>
+                        <div class="char-list">
+                            <div class="char-item"><span class="char-label">Срок:</span><span class="char-val">Ранний</span></div>
+                            <div class="char-item"><span class="char-label">Вкус:</span><span class="char-val">Гармоничный</span></div>
+                            <div class="char-item"><span class="char-label">Блеск:</span><span class="char-val">Сильный</span></div>
+                        </div>
+                        <div class="price-box">
+                            <div class="price-val">2.80 <span>BYN/шт</span></div>
+                            <button class="btn btn-green" style="padding: 10px 20px;">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up">
+                    <div class="product-img">
+                        <span class="tag">Ультра Ранний</span>
+                        <img src="https://images.unsplash.com/photo-1596472498263-d1df52589d31?w=600" alt="Брилла">
+                    </div>
+                    <div class="product-info">
+                        <h3>Брилла (Brilla)</h3>
+                        <p>Самая ранняя и урожайная ягода. Не боится болезней.</p>
+                        <div class="char-list">
+                            <div class="char-item"><span class="char-label">Срок:</span><span class="char-val">Супер ранний</span></div>
+                            <div class="char-item"><span class="char-label">Транспорт:</span><span class="char-val">Отличная</span></div>
+                            <div class="char-item"><span class="char-label">Вес:</span><span class="char-val">до 40г</span></div>
+                        </div>
+                        <div class="price-box">
+                            <div class="price-val">2.40 <span>BYN/шт</span></div>
+                            <button class="btn btn-green" style="padding: 10px 20px;">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=600" alt="Скала">
+                    </div>
+                    <div class="product-info">
+                        <h3>Скала (Scala)</h3>
+                        <p>Королева позднего сезона. Очень крупные, мясистые плоды.</p>
+                        <div class="char-list">
+                            <div class="char-item"><span class="char-label">Срок:</span><span class="char-val">Поздний</span></div>
+                            <div class="char-item"><span class="char-label">Плотность:</span><span class="char-val">Высокая</span></div>
+                            <div class="char-item"><span class="char-label">Цвет:</span><span class="char-val">Ярко-красный</span></div>
+                        </div>
+                        <div class="price-box">
+                            <div class="price-val">2.40 <span>BYN/шт</span></div>
+                            <button class="btn btn-green" style="padding: 10px 20px;">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up">
+                    <div class="product-img">
+                        <span class="tag">Новинка</span>
+                        <img src="https://images.unsplash.com/photo-1588612140502-36c934305886?w=600" alt="Петра">
+                    </div>
+                    <div class="product-info">
+                        <h3>Петра (Petra)</h3>
+                        <p>Выдающийся вкус и форма. Сорт, который удивляет всех.</p>
+                        <div class="char-list">
+                            <div class="char-item"><span class="char-label">Срок:</span><span class="char-val">Средне-поздний</span></div>
+                            <div class="char-item"><span class="char-label">Вкус:</span><span class="char-val">Сахарный</span></div>
+                            <div class="char-item"><span class="char-label">Морозы:</span><span class="char-val">Не боится</span></div>
+                        </div>
+                        <div class="price-box">
+                            <div class="price-val">3.20 <span>BYN/шт</span></div>
+                            <button class="btn btn-green" style="padding: 10px 20px;">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-aos="fade-up">
+                    <div class="product-img">
+                        <span class="tag tag-red">Ремонтантный</span>
+                        <img src="https://images.unsplash.com/photo-1542618995-1f6e216e9b25?w=600" alt="Сан-Андреас">
+                    </div>
+                    <div class="product-info">
+                        <h3>Сан-Андреас</h3>
+                        <p>Клубника все лето! Плодоносит с мая по октябрь.</p>
+                        <div class="char-list">
+                            <div class="char-item"><span class="char-label">Тип:</span><span class="char-val">Нейтральный день</span></div>
+                            <div class="char-item"><span class="char-label">Урожай:</span><span class="char-val">до 2 кг с куста</span></div>
+                            <div class="char-item"><span class="char-label">Вес:</span><span class="char-val">35-40г</span></div>
+                        </div>
+                        <div class="price-box">
+                            <div class="price-val">3.00 <span>BYN/шт</span></div>
+                            <button class="btn btn-green" style="padding: 10px 20px;">Заказать</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="steps" id="steps">
+        <div class="container">
+            <div class="steps-grid">
+                <div class="step-item" data-aos="zoom-in">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <i class="fas fa-mouse-pointer"></i>
+                        <h4>Выбор</h4>
+                        <p>Выбираете сорта в каталоге или звоните нам за советом.</p>
+                    </div>
+                </div>
+                <div class="step-item" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <i class="fas fa-box"></i>
+                        <h4>Сборка</h4>
+                        <p>Мы бережно отбираем каждый корень из питомника.</p>
+                    </div>
+                </div>
+                <div class="step-item" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <i class="fas fa-truck"></i>
+                        <h4>Доставка</h4>
+                        <p>Быстрая доставка почтой или европочтой по всей стране.</p>
+                    </div>
+                </div>
+                <div class="step-item" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="step-num">04</div>
+                    <div class="step-content">
+                        <i class="fas fa-sun"></i>
+                        <h4>Урожай</h4>
+                        <p>Радуетесь сочной и сладкой ягоде на своем участке!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>Мнение <span>клиентов</span></h2>
+                <div></div>
+            </div>
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="rev-card">
+                            <i class="fas fa-quote-right"></i>
+                            <p>"Заказывала Сибиллу в прошлом году. Урожай просто сказочный! Ягода крупная, блестит. Спасибо Агрозоне за честность."</p>
+                            <h4 style="margin-top:20px;">Ольга, г. Гродно</h4>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="rev-card">
+                            <i class="fas fa-quote-right"></i>
+                            <p>"Брал Моллинг Столетия. Рассада пришла с мощным корнем, все прижились. Вкус — настоящий десерт!"</p>
+                            <h4 style="margin-top:20px;">Сергей Иванович, фермер</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="container">
+            <div class="f-grid">
+                <div class="f-col">
+                    <h4>AGROZONA</h4>
+                    <p>Профессиональный подход к выращиванию рассады клубники. С 2015 года на страже вашего урожая.</p>
+                    <div style="display:flex; gap:15px; font-size:24px;">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-viber"></i></a>
+                    </div>
+                </div>
+                <div class="f-col">
+                    <h4>Навигация</h4>
+                    <ul class="f-list">
+                        <li><a href="#hero">Главная</a></li>
+                        <li><a href="#catalog">Каталог</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div class="f-col">
+                    <h4>Контакты</h4>
+                    <ul class="f-list">
+                        <li><i class="fas fa-phone-alt"></i> <a href="tel:+375291234567">+375 (29) 123-45-67</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:info@agrozona.by">info@agrozona.by</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Брестская обл., г. Малорита</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="f-bottom">
+                &copy; 2026 Агрозона. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        var swiper = new Swiper(".mySwiper", {
+            pagination: { el: ".swiper-pagination", clickable: true },
+            loop: true,
+            autoplay: { delay: 3000 }
+        });
+    </script>
+</body>
+</html>
